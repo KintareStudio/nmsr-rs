@@ -166,6 +166,7 @@ impl<'a> NMSRState<'a> {
             }
         }
 
+<<<<<<< HEAD
         #[cfg(feature = "ears")]
         {
             ears_rs::utils::strip_alpha_for_features(&mut skin_image, ears_features);
@@ -182,6 +183,8 @@ impl<'a> NMSRState<'a> {
         #[cfg(not(feature = "ears"))]
         ears_rs::utils::strip_alpha(&mut skin_image);
 
+=======
+>>>>>>> 315bb59d405e1863012765bea0b8162acef510ee
         Ok(skin_image)
     }
 

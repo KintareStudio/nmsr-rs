@@ -105,6 +105,7 @@ pub(crate) async fn internal_render_model<'a>(
             .copy_output_texture(&state.graphics_context, true)
             .await?;
 
+<<<<<<< HEAD
         // Rotate camera yaw by -180 degrees for the back view, and relight from where the
         // camera now is. Derived from the scene's own camera rather than from the request:
         // this rotation exists only here, so rebuilding the camera from the request would
@@ -114,6 +115,25 @@ pub(crate) async fn internal_render_model<'a>(
             *camera.get_yaw_as_mut() -= 180.0;
             request.get_lighting_for_camera(camera)
         };
+=======
+        // Rotate camera yaw by -180 degrees for the back view
+        *scene.camera_mut().get_yaw_as_mut() -= 180.0;
+
+        // Recompute lighting based on the new camera orientation by temporarily
+        // enabling show_back on the request so get_lighting() derives from the
+        // back-facing camera
+        let had_show_back = request
+            .extra_settings
+            .as_ref()
+            .map_or(false, |s| s.show_back);
+        if let Some(settings) = request.extra_settings.as_mut() {
+            settings.show_back = true;
+        }
+        let back_lighting = request.get_lighting();
+        if let Some(settings) = request.extra_settings.as_mut() {
+            settings.show_back = had_show_back;
+        }
+>>>>>>> 315bb59d405e1863012765bea0b8162acef510ee
         *scene.sun_information_mut() = back_lighting;
 
         // Update the scene with new camera and lighting
